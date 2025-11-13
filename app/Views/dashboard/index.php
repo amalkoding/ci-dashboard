@@ -1,5 +1,5 @@
 <?php
-
+// app/Views/dashboard/index.php
 use CodeIgniter\I18n\Time;
 ?>
 <?= $this->extend('layout/main') ?>
@@ -63,125 +63,461 @@ use CodeIgniter\I18n\Time;
         </div><!-- /.ace-settings-box -->
     </div><!-- /.ace-settings-container -->
     <div class="page-header">
-        <h1>
-            Dashboard
-            <small>
-                <i class="ace-icon fa fa-angle-double-right"></i>
-                overview &amp; stats
-            </small>
-        </h1>
-    </div><!-- /.page-header -->
+        <h1>Dashboard <small><i class="ace-icon fa fa-angle-double-right"></i> overview &amp; stats</small></h1>
+    </div>
+
+    <!-- Flashdata -->
+    <?php if (session()->has('success')): ?>
+        <div class="alert alert-success alert-block">
+            <button type="button" class="close" data-dismiss="alert">×</button>
+            <i class="ace-icon fa fa-check green"></i> <?= esc(session('success')) ?>
+        </div>
+    <?php endif; ?>
+    <?php if (session()->has('error')): ?>
+        <div class="alert alert-danger alert-block">
+            <button type="button" class="close" data-dismiss="alert">×</button>
+            <i class="ace-icon fa fa-times red"></i> <?= esc(session('error')) ?>
+        </div>
+    <?php endif; ?>
+
     <div class="row">
-        <div class="col-xs-12">
-            <!-- PAGE CONTENT BEGINS -->
-            <?php if (session()->has('success')): ?>
-                <div class="alert alert-block alert-success">
-                    <button type="button" class="close" data-dismiss="alert">
-                        <i class="ace-icon fa fa-times"></i>
-                    </button>
-                    <i class="ace-icon fa fa-check green"></i>
-                    <?= esc(session('success')) ?>
-                </div>
-            <?php endif; ?>
-            <?php if (session()->has('error')): ?>
-                <div class="alert alert-block alert-danger">
-                    <button type="button" class="close" data-dismiss="alert">
-                        <i class="ace-icon fa fa-times"></i>
-                    </button>
-                    <i class="ace-icon fa fa-exclamation-triangle red"></i>
-                    <?= esc(session('error')) ?>
-                </div>
-            <?php endif; ?>
+        <!-- Left Column: Infoboxes + Tables -->
+        <div class="col-md-8">
+            <!-- Infoboxes Row -->
             <div class="row">
-                <div class="col-sm-12">
-                    <div class="infobox-container">
-                        <div class="infobox infobox-green">
-                            <div class="infobox-icon">
-                                <i class="ace-icon fa fa-user"></i>
-                            </div>
-                            <div class="infobox-data">
-                                <span class="infobox-data-number"><?= esc($totalUsers) ?></span>
-                                <div class="infobox-content">Total Users</div>
-                            </div>
+                <div class="col-md-4" style="font-size: 1.5em;">
+                    <div class="infobox infobox-green" style="width:100%!important;">
+                        <div class="infobox-icon">
+                            <i class="ace-icon fa fa-file-text-o"></i>
                         </div>
-                        <!-- Dummy infoboxes for other stats -->
-                        <div class="infobox infobox-blue">
-                            <div class="infobox-icon">
-                                <i class="ace-icon fa fa-tasks"></i>
-                            </div>
-                            <div class="infobox-data">
-                                <span class="infobox-data-number">0</span>
-                                <div class="infobox-content">Dummy Stat 1</div>
-                            </div>
-                        </div>
-                        <div class="infobox infobox-orange">
-                            <div class="infobox-icon">
-                                <i class="ace-icon fa fa-file-text"></i>
-                            </div>
-                            <div class="infobox-data">
-                                <span class="infobox-data-number">0</span>
-                                <div class="infobox-content">Dummy Stat 2</div>
-                            </div>
+                        <div class="infobox-data">
+                            <span class="infobox-data-number"><?= $totalTemuan ?></span>
+                            <div class="infobox-content">Total Temuan</div>
                         </div>
                     </div>
-                    <div class="space-6"></div>
-                    <div class="widget-box">
-                        <div class="widget-header widget-header-flat widget-header-small">
-                            <h5 class="widget-title">
-                                <i class="ace-icon fa fa-user"></i>
-                                Current User
-                            </h5>
+                </div>
+                <div class="col-md-4" style="font-size: 1.5em;">
+                    <div class="infobox infobox-red" style="width:100%!important;">
+                        <div class="infobox-icon">
+                            <i class="ace-icon fa fa-exclamation-triangle"></i>
                         </div>
-                        <div class="widget-body">
-                            <div class="widget-main">
-                                <p><strong>Username:</strong> <?= esc($user['username']) ?></p>
-                                <p><strong>Role:</strong> <?= esc($user['role']) ?></p>
-                            </div><!-- /.widget-main -->
-                        </div><!-- /.widget-body -->
-                    </div><!-- /.widget-box -->
-                    <div class="space-6"></div>
+                        <div class="infobox-data">
+                            <span class="infobox-data-number"><?= $belumDitindak ?></span>
+                            <div class="infobox-content">Belum Ditindaklanjuti</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" style="font-size: 1.5em;">
+                    <div class="infobox infobox-blue" style="width:100%!important;">
+                        <div class="infobox-icon">
+                            <i class="ace-icon fa fa-check-circle"></i>
+                        </div>
+                        <div class="infobox-data">
+                            <span class="infobox-data-number"><?= $sudahDitindak ?></span>
+                            <div class="infobox-content">Sudah Ditindaklanjuti</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-6"></div>
+
+            <!-- Table 1: Tabel yang Belum Menyeselesaikan Temuan -->
+            <div class="row">
+                <div class="col-md-12">
                     <div class="widget-box">
                         <div class="widget-header widget-header-flat widget-header-small">
-                            <h5 class="widget-title">
-                                <i class="ace-icon fa fa-users"></i>
-                                All Users
-                            </h5>
+                            <h5 class="widget-title"><i class="ace-icon fa fa-table"></i> TABEL YANG BELUM MENYELESAIKAN TEMUAN</h5>
                         </div>
                         <div class="widget-body">
                             <div class="widget-main">
                                 <table class="table table-bordered table-striped">
                                     <thead>
                                         <tr>
-                                            <th>ID</th>
-                                            <th>Username</th>
-                                            <th>Role</th>
-                                            <th>Created At</th>
+                                            <th>NO</th>
+                                            <th>UNIT KERJA</th>
+                                            <?php foreach ($statusMap as $key => $status): ?>
+                                                <th><?= $key ?> (<?= $status ?>)</th>
+                                            <?php endforeach; ?>
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        <?php if (isset($users) && !empty($users)): ?>
-                                            <?php foreach ($users as $u): ?>
+                                        <?php if (empty($unitKerja)): ?>
+                                            <tr>
+                                                <td colspan="<?= count($statusMap) + 2 ?>" class="center">Data belum tersedia</td>
+                                            </tr>
+                                        <?php else: ?>
+                                            <?php foreach ($unitKerja as $i => $u): ?>
                                                 <tr>
-                                                    <td><?= esc($u['id']) ?></td>
-                                                    <td><?= esc($u['username']) ?></td>
-                                                    <td><?= esc(ucfirst($u['role'])) ?></td>
-                                                    <td><?= esc($u['created_at'] ?? 'N/A') ?></td>
+                                                    <td><?= $i + 1 ?></td>
+                                                    <td><?= esc($u['nama']) ?></td>
+                                                    <?php foreach ($statusMap as $key => $status): ?>
+                                                        <td>Rp <?= number_format($u['status'][$status] ?? 0, 0, ',', '.') ?></td>
+                                                    <?php endforeach; ?>
                                                 </tr>
                                             <?php endforeach; ?>
-                                        <?php else: ?>
+                                        <?php endif; ?>
+                                        <?php if (!empty($unitKerja)): ?>
                                             <tr>
-                                                <td colspan="4" class="center">No users found</td>
+                                                <td colspan="2"><strong>TOTAL</strong></td>
+                                                <?php foreach ($statusMap as $key => $status): ?>
+                                                    <td>Rp <?= number_format($totalStatus[$status] ?? 0, 0, ',', '.') ?></td>
+                                                <?php endforeach; ?>
+                                            </tr>
+                                            <tr>
+                                                <td colspan="2"><strong>PERSENTASE PENYELESAIAN</strong></td>
+                                                <?php foreach ($statusMap as $key => $status): ?>
+                                                    <td><?= $grandTotal ? round(($totalStatus[$status] ?? 0) / $grandTotal * 100, 1) : 0 ?>%</td>
+                                                <?php endforeach; ?>
                                             </tr>
                                         <?php endif; ?>
                                     </tbody>
                                 </table>
-                            </div><!-- /.widget-main -->
-                        </div><!-- /.widget-body -->
-                    </div><!-- /.widget-box -->
-                </div><!-- /.col-sm-12 -->
-            </div><!-- /.row -->
-            <!-- PAGE CONTENT ENDS -->
-        </div><!-- /.col-xs-12 -->
-    </div><!-- /.row -->
-</div><!-- /.page-content -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="space-6"></div>
+
+            <!-- Table 2: Tabel EWS -->
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="widget-box">
+                        <div class="widget-header widget-header-flat widget-header-small">
+                            <h5 class="widget-title"><i class="ace-icon fa fa-table"></i> TABEL EWS</h5>
+                        </div>
+                        <div class="widget-body">
+                            <div class="widget-main">
+                                <?php if (!empty($ews) && $hasUrgentEws): ?>
+                                    <div class="alert alert-danger alert-block">
+                                        <button type="button" class="close" data-dismiss="alert">×</button>
+                                        <i class="ace-icon fa fa-exclamation-triangle red"></i>
+                                        Ada <?= $urgentCount ?> temuan mendekati deadline (H-15) atau overdue! Segera tindak lanjuti.
+                                    </div>
+                                <?php endif; ?>
+                                <table class="table table-bordered table-striped <?= !empty($ews) && $hasUrgentEws ? 'table-danger' : '' ?>">
+                                    <thead>
+                                        <tr>
+                                            <th>NO</th>
+                                            <th>JENIS TEMUAN</th>
+                                            <th>STATUS</th>
+                                            <th>DUE DATE</th>
+                                            <th>HARI KE DEADADELINE</th>
+                                            <th>JUMLAH KEG</th>
+                                            <th>NOMINAL (Rp)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <?php if (empty($ews)): ?>
+                                            <tr>
+                                                <td colspan="7" class="center">Data belum tersedia</td>
+                                            </tr>
+                                        <?php else: ?>
+                                            <?php foreach ($ews as $i => $row): ?>
+                                                <?php
+                                                $rowClass = '';
+                                                if ($row['days_to_due'] <= 0) {
+                                                    $rowClass = 'danger'; // Overdue: merah penuh
+                                                } elseif ($row['days_to_due'] <= 15) {
+                                                    $rowClass = 'warning'; // H-15: kuning/oranye, tapi sesuai request gunakan danger untuk highlight
+                                                }
+                                                ?>
+                                                <tr class="<?= $rowClass ?>">
+                                                    <td><?= $i + 1 ?></td>
+                                                    <td><?= ucfirst(esc($row['jenis_temuan'])) ?></td>
+                                                    <td><?= esc($row['status_spi']) ?></td>
+                                                    <td><?= $row['jangka_waktu'] ? Time::parse($row['jangka_waktu'])->toLocalizedString('dd/MM/yyyy') : 'Tidak Ditetapkan' ?></td>
+                                                    <td>
+                                                        <?= $row['days_to_due'] <= 0 ? '<span class="label label-danger">Overdue (' . abs($row['days_to_due']) . ' hari)</span>' : ($row['days_to_due'] <= 15 ? '<span class="label label-warning">H-' . $row['days_to_due'] . '</span>' : 'H-' . $row['days_to_due']) ?>
+                                                    </td>
+                                                    <td><?= (int)$row['jumlah_keg'] ?></td>
+                                                    <td>Rp <?= number_format((float)$row['nominal'], 0, ',', '.') ?></td>
+                                                </tr>
+                                            <?php endforeach; ?>
+                                        <?php endif; ?>
+                                        <?php if (!empty($ews)): ?>
+                                            <tr class="info">
+                                                <td colspan="5"><strong>TOTAL</strong></td>
+                                                <td><?= $totalEwsKeg ?></td>
+                                                <td>Rp <?= number_format($totalEwsRp, 0, ',', '.') ?></td>
+                                            </tr>
+                                        <?php endif; ?>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="space-6"></div>
+
+            <!-- Table 3: Tabel EWS per Bidang SPI -->
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="widget-box">
+                        <div class="widget-header widget-header-flat widget-header-small">
+                            <h5 class="widget-title"><i class="ace-icon fa fa-table"></i> EWS PER BIDANG SPI</h5>
+                        </div>
+                        <div class="widget-body">
+                            <div class="widget-main">
+                                <?php if (!empty($bidangEws) && $bidangHasUrgent): ?>
+                                    <div class="alert alert-danger alert-block">
+                                        <button type="button" class="close" data-dismiss="alert">×</button>
+                                        <i class="ace-icon fa fa-exclamation-triangle red"></i>
+                                        Ada <?= $bidangUrgentCount ?> temuan EWS per bidang mendekati deadline (H-15) atau overdue! Segera tindak lanjuti.
+                                    </div>
+                                <?php endif; ?>
+                                <table class="table table-bordered table-striped <?= !empty($bidangEws) && $bidangHasUrgent ? 'table-danger' : '' ?>">
+                                    <thead>
+                                        <tr>
+                                            <th>NO</th>
+                                            <th>BIDANG SPI</th>
+                                            <th>JENIS TEMUAN</th>
+                                            <th>STATUS</th>
+                                            <th>DUE DATE</th>
+                                            <th>HARI KE DEADLINE</th>
+                                            <th>JUMLAH KEG</th>
+                                            <th>NOMINAL (Rp)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <?php if (empty($bidangEws)): ?>
+                                            <tr>
+                                                <td colspan="8" class="center">Data belum tersedia</td>
+                                            </tr>
+                                        <?php else: ?>
+                                            <?php foreach ($bidangEws as $i => $row): ?>
+                                                <?php
+                                                $rowClass = '';
+                                                if ($row['days_to_due'] <= 0) {
+                                                    $rowClass = 'danger';
+                                                } elseif ($row['days_to_due'] <= 15) {
+                                                    $rowClass = 'warning';
+                                                }
+                                                ?>
+                                                <tr class="<?= $rowClass ?>">
+                                                    <td><?= $i + 1 ?></td>
+                                                    <td><?= esc($row['bidang']) ?></td>
+                                                    <td><?= ucfirst(esc($row['jenis_temuan'])) ?></td>
+                                                    <td><?= esc($row['status_spi']) ?></td>
+                                                    <td><?= $row['jangka_waktu'] ? Time::parse($row['jangka_waktu'])->toLocalizedString('dd/MM/yyyy') : 'Tidak Ditetapkan' ?></td>
+                                                    <td>
+                                                        <?= $row['days_to_due'] <= 0 ? '<span class="label label-danger">Overdue (' . abs($row['days_to_due']) . ' hari)</span>' : ($row['days_to_due'] <= 15 ? '<span class="label label-warning">H-' . $row['days_to_due'] . '</span>' : 'H-' . $row['days_to_due']) ?>
+                                                    </td>
+                                                    <td><?= $row['jumlah_keg'] ?></td>
+                                                    <td>Rp <?= number_format($row['nominal'], 0, ',', '.') ?></td>
+                                                </tr>
+                                            <?php endforeach; ?>
+                                        <?php endif; ?>
+                                        <?php if (!empty($bidangEws)): ?>
+                                            <tr class="info">
+                                                <td colspan="6"><strong>TOTAL</strong></td>
+                                                <td><?= $bidangTotalKeg ?></td>
+                                                <td>Rp <?= number_format($bidangTotalRp, 0, ',', '.') ?></td>
+                                            </tr>
+                                        <?php endif; ?>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="space-6"></div>
+
+            <!-- Table 4: Tabel Status Temuan (Conditional) -->
+            <?php if ($role === 'unit_kerja'): ?>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="widget-box">
+                            <div class="widget-header widget-header-flat widget-header-small">
+                                <h5 class="widget-title"><i class="ace-icon fa fa-table"></i> STATUS TEMUAN (RUPIAH)</h5>
+                            </div>
+                            <div class="widget-body">
+                                <div class="widget-main">
+                                    <table class="table table-bordered table-striped">
+                                        <thead>
+                                            <tr>
+                                                <th>STATUS TEMUAN (RUPIAH)</th>
+                                                <?php foreach ($statusOrder as $status): ?>
+                                                    <th><?= $status ?></th>
+                                                <?php endforeach; ?>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <?php
+                                            $unitRpSum = array_sum($unitStatusRp);
+                                            $unitKegSum = array_sum($unitStatusKeg);
+                                            if ($unitRpSum == 0 && $unitKegSum == 0):
+                                            ?>
+                                                <tr>
+                                                    <td colspan="<?= count($statusOrder) + 1 ?>" class="center">Data belum tersedia</td>
+                                                </tr>
+                                            <?php else: ?>
+                                                <tr>
+                                                    <th><strong>Nilai (Rp)</strong></th>
+                                                    <?php foreach ($statusOrder as $status): ?>
+                                                        <td>Rp <?= number_format($unitStatusRp[$status] ?? 0, 0, ',', '.') ?></td>
+                                                    <?php endforeach; ?>
+                                                </tr>
+                                                <tr>
+                                                    <th><strong>Jumlah Kegiatan</strong></th>
+                                                    <?php foreach ($statusOrder as $status): ?>
+                                                        <td><?= number_format($unitStatusKeg[$status] ?? 0, 0, ',', '.') ?></td>
+                                                    <?php endforeach; ?>
+                                                </tr>
+                                            <?php endif; ?>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="space-6"></div>
+            <?php endif; ?>
+        </div>
+
+        <!-- Right Column: Charts -->
+        <div class="col-md-4">
+            <div class="row">
+                <!-- Chart 1: PIE RUPIAH TOTAL -->
+                <div class="col-md-6">
+                    <div class="widget-box">
+                        <div class="widget-header widget-header-flat widget-header-small">
+                            <h5 class="widget-title"><i class="ace-icon fa fa-pie-chart"></i> PIE RUPIAH TOTAL</h5>
+                        </div>
+                        <div class="widget-body">
+                            <div class="widget-main">
+                                <?php
+                                $totalRpSum = array_sum(array_column($pieTotalRpData, 'value'));
+                                if ($totalRpSum > 0):
+                                ?>
+                                    <canvas id="pieTotalRpChart" height="200"></canvas>
+                                <?php else: ?>
+                                    <p class="text-center text-muted">Data belum tersedia</p>
+                                <?php endif; ?>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chart 2: PIE KEG TOTAL -->
+                <div class="col-md-6">
+                    <div class="widget-box">
+                        <div class="widget-header widget-header-flat widget-header-small">
+                            <h5 class="widget-title"><i class="ace-icon fa fa-pie-chart"></i> PIE KEG TOTAL</h5>
+                        </div>
+                        <div class="widget-body">
+                            <div class="widget-main">
+                                <?php
+                                $totalKegSum = array_sum(array_column($pieTotalKegData, 'value'));
+                                if ($totalKegSum > 0):
+                                ?>
+                                    <canvas id="pieTotalKegChart" height="200"></canvas>
+                                <?php else: ?>
+                                    <p class="text-center text-muted">Data belum tersedia</p>
+                                <?php endif; ?>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chart 3: PIE ADMIN STATUS -->
+                <div class="col-md-6">
+                    <div class="widget-box">
+                        <div class="widget-header widget-header-flat widget-header-small">
+                            <h5 class="widget-title"><i class="ace-icon fa fa-pie-chart"></i> PIE ADMIN STATUS</h5>
+                        </div>
+                        <div class="widget-body">
+                            <div class="widget-main">
+                                <?php
+                                $adminSum = array_sum(array_column($pieAdminStatusData, 'value'));
+                                if ($adminSum > 0):
+                                ?>
+                                    <canvas id="pieAdminStatusChart" height="200"></canvas>
+                                <?php else: ?>
+                                    <p class="text-center text-muted">Data belum tersedia</p>
+                                <?php endif; ?>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chart 4: PIE KEU STATUS -->
+                <div class="col-md-6">
+                    <div class="widget-box">
+                        <div class="widget-header widget-header-flat widget-header-small">
+                            <h5 class="widget-title"><i class="ace-icon fa fa-pie-chart"></i> PIE KEU STATUS</h5>
+                        </div>
+                        <div class="widget-body">
+                            <div class="widget-main">
+                                <?php
+                                $keuSum = array_sum(array_column($pieKeuStatusData, 'value'));
+                                if ($keuSum > 0):
+                                ?>
+                                    <canvas id="pieKeuStatusChart" height="200"></canvas>
+                                <?php else: ?>
+                                    <p class="text-center text-muted">Data belum tersedia</p>
+                                <?php endif; ?>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // Helper function to build pie chart
+        const buildPie = (canvasId, data, title) => {
+            const canvas = document.getElementById(canvasId);
+            if (!canvas || data.length === 0) return; // Skip if no data or no canvas
+
+            const labels = data.map(r => r.label);
+            const values = data.map(r => r.value);
+
+            new Chart(canvas, {
+                type: 'pie',
+                data: {
+                    labels,
+                    datasets: [{
+                        data: values,
+                        backgroundColor: ['#36A2EB', '#FFCE56', '#FF6384', '#4BC0C0', '#9966FF']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'top'
+                        },
+                        title: {
+                            display: true,
+                            text: title
+                        }
+                    }
+                }
+            });
+        };
+
+        // Data from controller
+        const pieTotalRpData = <?= json_encode($pieTotalRpData) ?>;
+        const pieTotalKegData = <?= json_encode($pieTotalKegData) ?>;
+        const pieAdminStatusData = <?= json_encode($pieAdminStatusData) ?>;
+        const pieKeuStatusData = <?= json_encode($pieKeuStatusData) ?>;
+
+        // Build charts only if canvas exists (i.e., data is available)
+        buildPie('pieTotalRpChart', pieTotalRpData, 'Total Rupiah: Administratif vs Keuangan');
+        buildPie('pieTotalKegChart', pieTotalKegData, 'Total Jumlah Keg: Administratif vs Keuangan');
+        buildPie('pieAdminStatusChart', pieAdminStatusData, 'Administratif per Status (Rupiah)');
+        buildPie('pieKeuStatusChart', pieKeuStatusData, 'Keuangan per Status (Rupiah)');
+    });
+</script>
+
 <?= $this->endSection() ?>

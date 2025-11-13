@@ -24,6 +24,37 @@
         <script src="<?= base_url('assets/ace/js/html5shiv.min.js') ?>"></script>
         <script src="<?= base_url('assets/ace/js/respond.min.js') ?>"></script>
     <![endif]-->
+
+    <!-- Custom CSS untuk background image dengan overlay hitam 50% -->
+    <style>
+        .login-layout {
+            background-image: url('<?= base_url('assets/img/bg.jpg') ?>');
+            /* Ganti 'background.jpg' dengan path gambar kamu */
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        .login-layout::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            /* Overlay hitam 50% */
+            z-index: -1;
+        }
+
+        /* Pastikan konten login tetap di atas overlay */
+        .main-container {
+            position: relative;
+            z-index: 1;
+        }
+    </style>
 </head>
 
 <body class="login-layout">
@@ -33,11 +64,12 @@
                 <div class="col-sm-10 col-sm-offset-1">
                     <div class="login-container">
                         <div class="center">
-                            <h1>
-                                <i class="ace-icon fa fa-leaf green"></i>
-                                <span class="red">Sumbangan</span>
-                                <span class="white" id="id-text2">Pengembangan Institusi</span>
-                            </h1>
+                            <div style="display: flex; justify-content: center; align-items: center; gap: 10px;margin-top: 20px;">
+                                <img src="<?= base_url('assets/img/tut.png') ?>" alt="Img 1" width="50" height="50" />
+                                <img src="<?= base_url('assets/img/polsri.png') ?>" alt="Img 2" width="50" height="50" />
+                                <img src="<?= base_url('assets/img/blu.png') ?>" alt="Img 3" width="50" height="50" />
+                                <img src="<?= base_url('assets/img/berdampak.png') ?>" alt="Img 4" width="50" height="50" />
+                            </div>
                             <h4 class="blue" id="id-company-text">&copy; Politeknik Negeri Sriwijaya</h4>
                         </div>
                         <div class="space-6"></div>
